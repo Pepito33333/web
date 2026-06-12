@@ -1,0 +1,40 @@
+https://releases.jquery.com/
+
+<script
+  rc="https://code.jquery.com/jquery-3.7.1.js"
+  integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+  crossorigin="anonymous"></script>
+
+ <script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"></script>
+
+
+
+https://jqueryvalidation.org/
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+
+EJEMPLO:
+
+https://jqueryvalidation.org/validate/
+function validarAutor(div,tabla,accion,IdR){
+  
+   // alert("Validando Autor")
+  $("#formAutor").validate({
+  rules: {
+      nombre_autor: { required: true, minlength: 3  },
+      nacionalidad_autor: { required: true }
+  },
+  messages: {
+     nombre_autor: { required: "Ingrese el nombre",minlength:"Ingrese al menos 3 caracteres" },
+     nacionalidad_autor: { required: "Ingrese la nacionalidad" }
+  },
+    submitHandler: function(form) {
+    //form.submit();
+   // GuardarAutor();
+   OperacionesCrud(div,tabla,accion,IdR)
+  }
+
+});
+}
